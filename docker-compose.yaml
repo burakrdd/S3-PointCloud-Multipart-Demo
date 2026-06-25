@@ -1,0 +1,28 @@
+services:
+  backend:
+    build: .
+    ports:
+      - "8000:80"
+    depends_on:
+      localstack:
+        condition: service_started
+    environment:
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+      AWS_DEFAULT_REGION: ap-northeast-3
+      S3_ENDPOINT_URL: http://localstack:4566
+      S3_PRESIGN_ENDPOINT_URL: http://localhost:4566
+      S3_BUCKET_NAME: demo-bucket
+  localstack:
+    image: localstack/localstack:latest
+    container_name: localstack_demo
+    ports:
+      - "4566:4566"
+      - "4510-4559:4510-4559"
+    environment:
+      DEBUG: "1"
+      SERVICES: s3
+      AWS_DEFAULT_REGION: ap-northeast-3
+    volumes:
+      - "./tmp/docker/localstack:/var/lib/localstack"
+      - "/var/run/docker.sock:/var/run/docker.sock"

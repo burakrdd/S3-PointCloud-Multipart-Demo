@@ -1,0 +1,5 @@
+storage/*
+test_files/*
+tmp/*
+.DS_Store
+__pycache__/*

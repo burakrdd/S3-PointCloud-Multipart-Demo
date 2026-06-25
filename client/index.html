@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multipart Upload Test Client</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="panel">
+        <h1>Multipart Upload Test Client</h1>
+        <p class="muted">
+          Minimal client for testing the FastAPI multipart presigned upload flow.
+        </p>
+
+        <label class="field">
+          <span>Backend URL</span>
+          <input
+            id="backend-url"
+            type="url"
+            value="http://localhost:8000"
+            spellcheck="false"
+          />
+        </label>
+
+        <label class="field">
+          <span>Presign batch size</span>
+          <input id="batch-size" type="number" min="1" max="100" value="10" />
+        </label>
+
+        <label class="field">
+          <span>LAS file</span>
+          <input id="file-input" type="file" accept=".las" />
+        </label>
+
+        <div class="actions">
+          <button id="start-btn" type="button">1. Start Upload</button>
+          <button id="upload-btn" type="button">2. Upload Parts</button>
+          <button id="complete-btn" type="button">3. Complete Upload</button>
+          <button id="abort-btn" type="button">Abort Upload</button>
+          <button id="run-btn" type="button">Run Full Flow</button>
+          <button id="reset-btn" type="button">Reset State</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Status</h2>
+        <dl class="status-grid">
+          <div>
+            <dt>Filename</dt>
+            <dd id="status-filename">-</dd>
+          </div>
+          <div>
+            <dt>File size</dt>
+            <dd id="status-size">-</dd>
+          </div>
+          <div>
+            <dt>Part size</dt>
+            <dd id="status-part-size">-</dd>
+          </div>
+          <div>
+            <dt>Total parts</dt>
+            <dd id="status-total-parts">-</dd>
+          </div>
+          <div>
+            <dt>Uploaded parts</dt>
+            <dd id="status-uploaded-parts">0</dd>
+          </div>
+          <div>
+            <dt>Upload ID</dt>
+            <dd id="status-upload-id">-</dd>
+          </div>
+        </dl>
+
+        <progress id="progress" value="0" max="100"></progress>
+        <p id="progress-label" class="muted">No upload in progress.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Current State</h2>
+        <pre id="state-output">{}</pre>
+      </section>
+
+      <section class="panel">
+        <h2>Event Log</h2>
+        <pre id="log-output"></pre>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
